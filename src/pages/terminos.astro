@@ -30,7 +30,7 @@ const indice = [
     <div><dt>NIT o cédula</dt><dd class={LEGAL.nit ? '' : 'pendiente'}>{dato(LEGAL.nit)}</dd></div>
     <div><dt>Domicilio</dt><dd class={LEGAL.domicilio ? '' : 'pendiente'}>{dato(LEGAL.domicilio)}</dd></div>
     <div><dt>Ciudad</dt><dd>{LEGAL.ciudad}, {LEGAL.pais}</dd></div>
-    <div><dt>Contacto</dt><dd>{WHATSAPP.map((w) => w.label).join(' · ')}</dd></div>
+    <div><dt>Contacto</dt><dd>{WHATSAPP.map((w, i) => (<>{i > 0 && <span class="sep"> · </span>}{w.label}</>))}</dd></div>
     <div><dt>Actividad</dt><dd>Diseño y desarrollo de sitios web a medida</dd></div>
   </dl>
 

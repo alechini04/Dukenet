@@ -33,7 +33,7 @@ const indice = [
     <div><dt>Domicilio</dt><dd class={LEGAL.domicilio ? '' : 'pendiente'}>{dato(LEGAL.domicilio)}</dd></div>
     <div><dt>Ciudad y país</dt><dd>{LEGAL.ciudad}, {LEGAL.pais}</dd></div>
     <div><dt>Correo</dt><dd class={LEGAL.correo ? '' : 'pendiente'}>{dato(LEGAL.correo)}</dd></div>
-    <div><dt>WhatsApp</dt><dd>{WHATSAPP.map((w) => w.label).join(' · ')}</dd></div>
+    <div><dt>WhatsApp</dt><dd>{WHATSAPP.map((w, i) => (<>{i > 0 && <span class="sep"> · </span>}{w.label}</>))}</dd></div>
   </dl>
   <p>El área encargada de atender consultas y reclamos sobre datos personales es la misma persona que atiende los proyectos; puedes escribirle por cualquiera de los canales de arriba.</p>
 
