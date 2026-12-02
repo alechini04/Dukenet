@@ -57,16 +57,18 @@ hay son las capturas del trabajo entregado.
 
 Cada captura existe en tres formatos y el navegador elige el que entienda. El
 JPG es el que se nombra en el `<img>` y el que siempre funciona; los otros dos
-son `<source>` y pesan la mitad.
+son `<source>`: el AVIF pesa la mitad y el WebP dos tercios. Los pesos son
+en KB decimales (1 KB = 1000 bytes), como las cifras de gzip de
+[mantenimiento.md](mantenimiento.md).
 
 | Archivo | Medidas | Peso |
 |---|---|---|
-| `gato-galletero.avif` | 1200 × 2167 | 97 KB |
-| `gato-galletero.webp` | 1200 × 2167 | 120 KB |
-| `gato-galletero.jpg` | 1200 × 2167 | 184 KB |
-| `gato-galletero-movil.avif` | 560 × 2297 | 34 KB |
-| `gato-galletero-movil.webp` | 560 × 2297 | 43 KB |
-| `gato-galletero-movil.jpg` | 560 × 2297 | 62 KB |
+| `gato-galletero.avif` | 1200 × 2167 | 99 KB |
+| `gato-galletero.webp` | 1200 × 2167 | 123 KB |
+| `gato-galletero.jpg` | 1200 × 2167 | 188 KB |
+| `gato-galletero-movil.avif` | 560 × 2297 | 35 KB |
+| `gato-galletero-movil.webp` | 560 × 2297 | 44 KB |
+| `gato-galletero-movil.jpg` | 560 × 2297 | 64 KB |
 
 Si rehaces una captura, genera los tres a la vez:
 
