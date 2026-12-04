@@ -22,6 +22,14 @@ const filtro = i >= 0 ? new Set(args[i + 1].split(',')) : null;
 const BASE = process.env.BASE || 'http://127.0.0.1:4323';
 
 const { cdp, cerrar } = await pagina({ url: BASE + ruta, perfil: '.perfil-arbol' });
+// Una ruta que no existe (p. ej. «inicio» en vez de «/») cae en la 404 del
+// servidor y el árbol de esa página parecía el de la ruta pedida. Solo se
+// avisa si no se pidió la 404 a propósito (`/404.html` responde 200).
+const estado = await evaluar(cdp, `return performance.getEntriesByType('navigation')[0]?.responseStatus || 0;`);
+if (estado >= 400) {
+  console.error(`aviso: ${ruta} respondió ${estado}; lo de abajo es la página de error, no la ruta pedida.` +
+    (ruta === '/inicio' ? ' La portada es «/» (sin argumento).' : ''));
+}
 await evaluar(cdp, REVELAR);
 await new Promise((r) => setTimeout(r, 500));
 
