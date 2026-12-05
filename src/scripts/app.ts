@@ -282,12 +282,20 @@ form?.addEventListener('submit', (e) => {
     : 'Tu navegador bloqueó la ventana. Toca de nuevo o escríbenos directo.';
   if (!win) location.href = url;
 });
+/* Cuando ya no queda nada marcado, el aviso del envío fallido sobra: seguiría
+   pidiendo «revisar los campos marcados» sin que haya ninguno. */
+function limpiarAvisoSiTodoEstaBien() {
+  if (!form || form.querySelector('.con-error, .sin-permiso')) return;
+  $('[data-estado]', form)!.textContent = '';
+}
 form?.addEventListener('change', (e) => {
   const casilla = e.target as HTMLInputElement;
   if (casilla.dataset.permiso === undefined) return;
+  const habiaError = form.classList.contains('sin-permiso');
   form.classList.remove('sin-permiso');
   casilla.setAttribute('aria-invalid', 'false');
   casilla.removeAttribute('aria-describedby');
+  if (habiaError) limpiarAvisoSiTodoEstaBien();
 });
 form?.addEventListener('input', (e) => {
   const input = e.target as HTMLInputElement;
@@ -296,6 +304,7 @@ form?.addEventListener('input', (e) => {
     campo.classList.remove('con-error');
     input.setAttribute('aria-invalid', 'false');
     input.removeAttribute('aria-describedby');
+    limpiarAvisoSiTodoEstaBien();
   }
 });
 
