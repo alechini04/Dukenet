@@ -123,4 +123,11 @@ const embudo = [
     .kpis .kpi:nth-child(3) { padding-left: 0; border-left: 0; }
     .tablero__cols { grid-template-columns: minmax(0, 1fr); }
   }
+  /* A 320 px la columna derecha mide unos 110 px y «vs. mes anterior» y
+     «Ticket promedio» partían en dos líneas, desalineando la fila. */
+  @media (max-width: 340px) {
+    .kpi { padding-right: 6px; }
+    .kpi + .kpi { padding-left: 12px; }
+    .kpi dt { letter-spacing: 0.08em; }
+  }
 </style>
