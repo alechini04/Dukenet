@@ -28,7 +28,7 @@ export const LEGAL = {
    */
   actualizado: {
     privacidad: '26 de octubre de 2026',
-    cookies: '9 de noviembre de 2026',
+    cookies: '7 de diciembre de 2026',
     terminos: '5 de octubre de 2026',
   },
   /** Vigencia de la base de datos: mientras dure la relación y los plazos legales. */
