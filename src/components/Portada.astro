@@ -79,6 +79,12 @@ const MSG = 'Hola DukeNet, quiero información para la web de mi negocio.';
     .portada__grid { grid-template-columns: minmax(0, 1fr); }
     .portada { padding-top: clamp(96px, 16vh, 150px); }
   }
+  /* Entre 1041 y 1180 px la columna mide 455-515 px: caben dos botones pero no tres,
+     y el segundo WhatsApp quedaba solo en una segunda fila. Cotizar arriba y los dos números juntos debajo. */
+  @media (min-width: 1041px) and (max-width: 1180px) {
+    .portada__cta { display: grid; grid-template-columns: repeat(2, max-content); }
+    .portada__cta .btn:first-child { grid-column: 1 / -1; justify-self: start; }
+  }
   @media (max-width: 560px) {
     .portada__cta .btn { width: 100%; justify-content: center; }
     .portada__baja { display: none; }
