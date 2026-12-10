@@ -51,7 +51,7 @@ const embudo = [
         <div class="bloque">
           <span class="bloque__lab">Pedidos por día</span>
           <p class="sr-only">Gráfica de ejemplo: los pedidos crecen hacia el fin de semana y el domingo es el día más alto.</p>
-          <div class="grafica">
+          <div class="grafica" aria-hidden="true">
             {semana.map((s, i) => (
               <div class="grafica__col">
                 <i style={`--h:${s.v}%`} class={i === semana.length - 1 ? 'alta' : ''} data-barra></i>
