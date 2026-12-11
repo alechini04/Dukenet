@@ -116,8 +116,10 @@ const bloques = [
   .fase__entrega b { color: var(--papel); font-weight: 400; }
 
   :global(html.motion:not(.rm)) .fases { display: grid; grid-template-areas: 'apilado'; }
-  :global(html.motion:not(.rm)) .fase { grid-area: apilado; opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity 0.4s var(--ease), transform 0.5s var(--ease), visibility 0s linear 0.4s; }
-  :global(html.motion:not(.rm)) .fase.activa { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  /* Las fases inactivas se ocultan solo con opacidad: con visibility:hidden salían del
+     árbol de accesibilidad y un lector de pantalla solo encontraba la fase 01. */
+  :global(html.motion:not(.rm)) .fase { grid-area: apilado; opacity: 0; pointer-events: none; user-select: none; transform: translateY(12px); transition: opacity 0.4s var(--ease), transform 0.5s var(--ease); }
+  :global(html.motion:not(.rm)) .fase.activa { opacity: 1; pointer-events: auto; user-select: auto; transform: none; }
   :global(html:not(.motion)) .fases { display: grid; gap: 24px; }
 
   .proceso__obra { position: relative; }
