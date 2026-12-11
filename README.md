@@ -17,8 +17,12 @@ trampas conocidas al [mantenerlo](docs/mantenimiento.md).
 npm install
 npm run dev      # http://localhost:4321
 npm run build    # genera dist/
-npm run preview  # sirve dist/
+npm run preview  # sirve dist/ en http://127.0.0.1:4323
+npm run medir    # con el preview en marcha: desbordes, texto recortado y blancos táctiles en Chrome real
+npm run mirar    # capturas por sección; `npm run arbol` imprime el árbol de accesibilidad
 ```
+
+Las tres últimas necesitan Chrome o Chromium; se explican en [docs/herramientas.md](docs/herramientas.md).
 
 `dist/` es HTML/CSS/JS estático: se publica tal cual en GitHub Pages, Netlify, Vercel o cualquier hosting.
 
@@ -32,6 +36,7 @@ npm run preview  # sirve dist/
 - `src/scripts/app.ts`: menú, formulario → WhatsApp y todas las animaciones.
 - `src/scripts/tres.ts`: el objeto 3D del fondo; se carga aparte y solo si el equipo puede con él.
 - `src/styles/global.css`: colores, tipografía y botones.
+- `herramientas/`: `mirar`, `medir` y `arbol`, que abren un Chrome de verdad sobre el sitio compilado.
 
 ## Publicar
 

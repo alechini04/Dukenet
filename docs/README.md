@@ -70,6 +70,7 @@ src/
   scripts/tres.ts       el objeto 3D (se carga aparte, solo si hace falta)
   styles/global.css     colores, tipografía, botones y cajas
 public/                 imágenes, favicon, robots.txt (se copian tal cual)
+herramientas/           mirar, medir y arbol: Chrome real sobre dist/ (ver herramientas.md)
 ```
 
 No hay servidor ni base de datos: el formulario arma un mensaje y lo abre en
