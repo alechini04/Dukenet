@@ -169,8 +169,9 @@ Revisado sobre la página compilada, en escritorio y en celular:
 - Enlaces y botones con nombre accesible; ningún enlace vacío ni ancla rota.
 - Contraste suficiente en todos los textos.
 - Todas las zonas para tocar llegan a 24 px (WCAG 2.5.8).
-- Ningún ancho entre 320 y 1920 px produce desplazamiento horizontal ni recorta
-  contenido. Si agregas un bloque, evita que un hijo de rejilla quede con
+- Ningún ancho entre 320 y 2560 px produce desplazamiento horizontal ni recorta
+  contenido (`npm run medir` limpio en las cinco páginas a 320, 360, 390, 414,
+  600, 768, 900, 1024, 1100, 1280, 1440, 1920 y 2560). Si agregas un bloque, evita que un hijo de rejilla quede con
   `1fr` a secas: usa `minmax(0, 1fr)`, o el contenido más ancho impondrá el
   tamaño mínimo de toda la página.
 - Enlace para saltar al contenido, visible al tabular.
