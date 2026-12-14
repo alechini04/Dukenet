@@ -34,12 +34,12 @@ Llena esos cuatro campos y las tres páginas quedan completas. Revisa también `
 ## Las fechas
 
 `vigencia` es común a las tres políticas: el día que entraron en vigor. `actualizado`, en
-cambio, lleva **una fecha por política**:
+cambio, lleva **una fecha por política** (así está hoy en [`src/data/legal.ts`](../src/data/legal.ts); si difiere, manda el archivo):
 
 ```ts
 actualizado: {
-  privacidad: '5 de octubre de 2026',
-  cookies: '23 de octubre de 2026',
+  privacidad: '26 de octubre de 2026',
+  cookies: '7 de diciembre de 2026',
   terminos: '5 de octubre de 2026',
 },
 ```
