@@ -127,6 +127,11 @@ const MSG = 'Hola DukeNet, quiero cotizar la web de mi negocio.';
   .opcion:hover { border-color: color-mix(in srgb, var(--azul-300) 50%, transparent); }
   .opcion:has(input:checked) { background: var(--azul); color: var(--tinta); border-color: var(--azul); }
   .opcion:has(input:focus-visible) { outline: 2px solid var(--azul-300); outline-offset: 2px; }
+  /* Alto contraste (Windows): el navegador pisa fondos y bordes, y la opción elegida
+     dejaba de distinguirse de las demás. Se marca con los colores del sistema. */
+  @media (forced-colors: active) {
+    .opcion:has(input:checked) { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
+  }
 
   .permiso { margin-top: 24px; display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; cursor: pointer; }
   .permiso input { position: absolute; width: 1px; height: 1px; opacity: 0; }
