@@ -1,7 +1,10 @@
 /**
  * Imprime el árbol de accesibilidad REAL de Chromium para una página.
  *
- *   node herramientas/arbol.mjs [/privacidad] [--roles heading,link]
+ *   node herramientas/arbol.mjs [/privacidad] [--roles heading,link] [--completo]
+ *
+ * Los nombres se recortan a 68 caracteres (60 las descripciones) y el recorte
+ * se marca con «…»; con --completo se imprimen enteros.
  *
  * Esto es lo que recibe un lector de pantalla. No confundir con el texto que
  * sacan las herramientas de automatización: esas concatenan `textContent` sin
@@ -18,6 +21,7 @@ const args = process.argv.slice(2);
 const suelto = args.find((a) => !a.startsWith('--') && args[args.indexOf(a) - 1] !== '--roles');
 const ruta = suelto ? (suelto.startsWith('/') ? suelto : '/' + suelto) : '/';
 const i = args.indexOf('--roles');
+const completo = args.includes('--completo');
 const filtro = i >= 0 ? new Set(args[i + 1].split(',')) : null;
 const BASE = process.env.BASE || 'http://127.0.0.1:4323';
 
@@ -70,9 +74,10 @@ for (const nodo of enOrden) {
   }
   const desc = (nodo.description?.value || '').replace(/\s+/g, ' ').trim();
   n++;
+  const corta = (t, max) => (completo || t.length <= max ? t : t.slice(0, max) + '…');
   console.log(
-    String(n).padStart(3) + '  ' + rol.padEnd(12) + ' ' + JSON.stringify(nombre.slice(0, 68)) +
-    (desc ? '\n       descripción: ' + JSON.stringify(desc.slice(0, 60)) : '') +
+    String(n).padStart(3) + '  ' + rol.padEnd(12) + ' ' + JSON.stringify(corta(nombre, 68)) +
+    (desc ? '\n       descripción: ' + JSON.stringify(corta(desc, 60)) : '') +
     (Object.keys(extra).length ? '\n       ' + JSON.stringify(extra) : ''),
   );
 }

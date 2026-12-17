@@ -19,6 +19,8 @@ npm run preview        # queda en http://127.0.0.1:4323 (puerto fijado en astro.
 
 Si el preview ya estaba corriendo en otro puerto, detenlo (`npx astro preview stop`) y vuelve a lanzarlo: el que queda vivo conserva el puerto antiguo y las herramientas ven la página de error de Chrome.
 
+`arbol` recorta los nombres a 68 caracteres (las descripciones a 60) y marca el recorte con «…»; con `--completo` los imprime enteros. Antes cortaba en silencio: el nombre de la casilla de autorización parecía acabar en «…para responder esta», cuando el real termina en «…política de tratamiento de datos.».
+
 La ruta se puede escribir con barra inicial o sin ella. La portada es `/` (sin argumento): `inicio` no existe como ruta, y `arbol` avisa por la salida de error cuando la ruta responde 404 en vez de imprimir en silencio el árbol de la página de error.
 
 `arbol` recorre el árbol desde la raíz, así que imprime en el orden en que lo lee un lector de pantalla. `Accessibility.getFullAXTree` devuelve los nodos en un orden interno que no es el de la página, y con él parecía que «Dejas de adivinar» venía antes que «Cuatro maneras de crecer».
