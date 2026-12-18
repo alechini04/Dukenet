@@ -34,7 +34,7 @@ y volver a compilar; no hay ningún otro lugar donde esté escrito a mano.
 ## Qué trae ya resuelto para buscadores
 
 - Título de 52 caracteres y descripción de 158, dentro de lo que Google muestra.
-- Enlace canónico en cada página.
+- Enlace canónico en las cuatro páginas indexables. La 404 va con `noindex` y sin canónico ni `og:url`, a propósito (`Base.astro` los omite si `robots` contiene `noindex`).
 - Open Graph y Twitter completos: título, descripción, `og.png` de 1200 × 630
   con su texto alternativo, tipo y tamaño declarados.
 - Datos estructurados `ProfessionalService` construidos desde los datos reales
